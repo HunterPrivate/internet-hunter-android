@@ -1,0 +1,14 @@
+.gradle/
+build/
+**/build/
+local.properties
+.idea/
+*.iml
+*.jks
+*.keystore
+.env
+secrets.properties
+
+__pycache__/
+*.py[cod]
+.pytest_cache/
