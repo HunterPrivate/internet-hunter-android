@@ -52,6 +52,7 @@ import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withContext
 import org.internethunter.android.InternetHunterApplication
 import org.internethunter.android.MainActivity
+import org.internethunter.android.R
 import org.internethunter.android.core.FailoverCoordinator
 import org.internethunter.android.core.AdaptiveRouteMemory
 import org.internethunter.android.health.ConnectivityProbe
@@ -504,7 +505,7 @@ class HunterVpnService : VpnService(), PlatformInterface, CommandServerHandler {
     }
 
     override fun triggerNativeCrash() = Unit
-    override fun writeDebugMessage(message: String?) = Log.d(TAG, message.orEmpty())
+    override fun writeDebugMessage(message: String?) { Log.d(TAG, message.orEmpty()) }
     override fun connectSSHAgent(): Int = -1
 
     private fun InterfaceAddress.toPrefix(): String = if (address is Inet6Address) {

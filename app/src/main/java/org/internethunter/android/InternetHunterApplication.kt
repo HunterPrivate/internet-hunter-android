@@ -4,9 +4,10 @@ import android.app.Application
 import android.content.Context
 import android.net.ConnectivityManager
 import android.os.Build
+import io.nekohasekai.libbox.Libbox
 import io.nekohasekai.libbox.SetupOptions
-import io.nekohasekai.libbox.setup
 import org.internethunter.android.profiles.EncryptedProfileStore
+import java.util.Locale
 
 class InternetHunterApplication : Application() {
     val profileStore: EncryptedProfileStore by lazy { EncryptedProfileStore(this) }
@@ -21,25 +22,26 @@ class InternetHunterApplication : Application() {
     @Synchronized
     fun ensureLibboxInitialized() {
         if (libboxInitialized) return
+
         val workDir = getExternalFilesDir(null) ?: filesDir
-        setup(SetupOptions(
-            basePath = filesDir.absolutePath,
-            workingPath = workDir.absolutePath,
-            tempPath = cacheDir.absolutePath,
-            fixAndroidStack = false,
-            commandServerListenPort = 0,
-            commandServerSecret = "",
-            logMaxLines = 1000,
-            debug = BuildConfig.DEBUG,
-            crashReportSource = "InternetHunter",
-            appVersion = BuildConfig.VERSION_CODE.toString(),
-            appMarketingVersion = BuildConfig.VERSION_NAME,
-            oomKillerEnabled = false,
-            oomKillerDisabled = false,
-            oomMemoryLimit = 0L,
-            powerReportEnabled = false,
-            platformMetadata = "Android/${Build.VERSION.SDK_INT} ${Build.MANUFACTURER} ${Build.MODEL}",
-        ))
+        val options = SetupOptions().apply {
+            basePath = filesDir.absolutePath
+            workingPath = workDir.absolutePath
+            tempPath = cacheDir.absolutePath
+            fixAndroidStack = false
+            logMaxLines = 1000
+            debug = BuildConfig.DEBUG
+            crashReportSource = "InternetHunter"
+            appVersion = BuildConfig.VERSION_CODE.toString()
+            appMarketingVersion = BuildConfig.VERSION_NAME
+            oomKillerEnabled = false
+            oomKillerDisabled = false
+            oomMemoryLimit = 0L
+            powerReportEnabled = false
+            platformMetadata = "Android/${Build.VERSION.SDK_INT} ${Build.MANUFACTURER} ${Build.MODEL}"
+        }
+        Libbox.setLocale(Locale.getDefault().toLanguageTag())
+        Libbox.setup(options)
         libboxInitialized = true
     }
 

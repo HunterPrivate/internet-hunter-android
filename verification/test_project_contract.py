@@ -23,6 +23,8 @@ class ProjectContractTest(unittest.TestCase):
         self.assertIn("fun ensureLibboxInitialized()", app)
         self.assertIn("@Synchronized", app)
         self.assertIn("ensureLibboxInitialized()", service)
+        self.assertIn("Libbox.setup(options)", app)
+        self.assertNotIn("import io.nekohasekai.libbox.setup", app)
         self.assertNotIn("libboxSetupCompleted", service)
 
     def test_connection_status_depends_on_live_https_probe(self):
