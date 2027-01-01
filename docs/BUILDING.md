@@ -8,7 +8,7 @@
 | Gradle | 9.8.1 |
 | Kotlin Compose compiler plugin | 2.5.0 |
 | Android compile SDK | 37 |
-| Android target SDK | 37 |
+| Android target SDK | 36 |
 | Minimum SDK | 26 |
 | JDK | 21 |
 | Compose BOM | 2026.09.00 |
@@ -18,7 +18,7 @@ Gradle 9.8.1 stays inside the published Kotlin 2.5.0 support range. Android Grad
 
 ## GitHub Actions
 
-`.github/workflows/android.yml` installs JDK 21 and Android SDK platform 37/build-tools 37.0.0, provisions Gradle 9.8.1, runs `testDebugUnitTest` and `assembleDebug`, and uploads the debug APK. No release keystore is committed or required for this workflow.
+`.github/workflows/android.yml` installs JDK 21 and Android SDK platform 37.0/build-tools 37.0.0 (compile SDK); targetSdk remains 36, provisions Gradle 9.8.1, runs `testDebugUnitTest` and `assembleDebug`, and uploads the debug APK. No release keystore is committed or required for this workflow.
 
 ## Local command
 

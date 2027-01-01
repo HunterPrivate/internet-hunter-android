@@ -15,6 +15,8 @@ class AndroidWorkflowContractTest(unittest.TestCase):
         text = WORKFLOW.read_text(encoding="utf-8")
         self.assertIn("actions/upload-artifact@", text)
         self.assertIn("app-debug.apk", text)
+        self.assertIn("platforms;android-37.0", text)
+        self.assertIn("build-tools;37.0.0", text)
 
     def test_workflow_does_not_expose_release_secrets(self):
         text = WORKFLOW.read_text(encoding="utf-8")

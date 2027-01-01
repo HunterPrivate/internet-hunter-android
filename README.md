@@ -3,7 +3,8 @@
 **Version:** 0.1.0 (engineering preview)  
 **Language/UI:** Kotlin + Jetpack Compose  
 **VPN engine:** sing-box `libbox-android` 1.14.13  
-**Target:** Android API 36; minimum Android 8.0 / API 26  
+**Compile SDK:** Android API 37.0  
+**Target SDK:** Android API 36; minimum Android 8.0 / API 26  
 **License:** GPL-3.0-or-later
 
 Internet Hunter is an Android VPN profile manager with an embedded sing-box engine, encrypted local profile storage, end-to-end HTTPS reachability checks, and cautious failover between user-imported profiles.
@@ -19,7 +20,7 @@ Internet Hunter is an Android VPN profile manager with an embedded sing-box engi
 - Request Android's explicit VPN permission and run one foreground `VpnService` tunnel.
 - Test real HTTPS endpoints through the active tunnel before showing a verified-online state.
 - After three consecutive HTTPS failures, rank backup profiles by recent, network-specific success, latency and cooldown; verify each path before promotion and restore the previous profile if every alternate fails. Health learning stores only profile IDs and aggregate metrics, never server addresses or credentials.
-- Open the official Tor Project download page for a separate emergency browser path.
+- Open official Tor bridge guidance for Iran, Psiphon downloads, and separate Briar/Meshtastic emergency-communications resources.
 
 ## Not yet included / not yet certified
 
@@ -32,13 +33,13 @@ Internet Hunter is an Android VPN profile manager with an embedded sing-box engi
 
 ## Build in GitHub Actions
 
-1. Create a **new private repository** (do not reuse an unrelated project repository).
+1. Use the existing public repository `HunterPrivate/internet-hunter-android`.
 2. Upload/push this source tree to its default branch.
 3. Open **Actions → Android build and test** and run the workflow, or push a commit.
 4. After the run succeeds, download the `internet-hunter-android-debug` artifact and install `app-debug.apk` on an ARM64 Android device.
 5. The first connection requires importing a trusted profile, selecting it, and approving Android's VPN prompt.
 
-The workflow uses JDK 21, Android SDK platform 36 and build-tools 36.0.0, Gradle 9.8.1, and uploads a debug-only APK. It does not use or print signing secrets.
+The workflow uses JDK 21, Android SDK platform 37.0 and build-tools 37.0.0, Gradle 9.8.1, and uploads a debug-only APK. It does not use or print signing secrets.
 
 ## Build locally
 

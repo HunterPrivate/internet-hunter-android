@@ -6,13 +6,16 @@
 - The profile's complete JSON configuration is encrypted before persistence using AES-GCM.
 - The AES key is generated in Android Keystore and is not placed in the repository or exported by the app.
 - Android Auto Backup is disabled in the application manifest.
+- Adaptive route learning stores only a broad network bucket (Wi-Fi/cellular/Ethernet, metering class and address-family class), opaque local profile IDs, aggregate success/failure counts, average latency and cooldown timestamps in app-private SharedPreferences.
+- It does not store SSIDs, BSSIDs, IP addresses, DNS values, server hostnames, proxy credentials, location or packet/traffic contents. Route-learning data remains on the device and is not uploaded.
 
 ## Network activity
 
 - The selected profile is sent to the embedded sing-box engine to establish the VPN tunnel.
 - The app performs HTTPS checks against Cloudflare and Google connectivity endpoints. It uses no credentials for these probes and does not upload the profile configuration.
 - The currently selected public test endpoints are visible in `ConnectivityProbe.kt` and can be changed in source.
-- Tor Browser is not bundled. The emergency button opens the official Tor Project download page.
+- Tor, Psiphon, Briar and Meshtastic are not bundled as active tunnel engines in this preview. The emergency card opens official guidance/download pages.
+- A separate Tor/Psiphon VPN app may replace or conflict with Internet Hunter because Android allows only one active full-device VPN service per user/profile. Disconnect this app before starting another VPN.
 
 ## Logs and diagnostics
 
