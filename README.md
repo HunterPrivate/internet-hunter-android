@@ -1,10 +1,12 @@
 # Internet Hunter Android
 
-Android VPN profile manager with encrypted profile storage, connectivity checks, and automatic failover. Source archive and build workflow are maintained in this repository.
+Android VPN profile manager with encrypted profile storage, connectivity checks, and automatic failover.
 
-## Build
+## Source and build status
 
-Run the **Build Android APK** GitHub Actions workflow. The debug APK is published as the `internet-hunter-android-debug` artifact.
+The initial repository is initialized. The Android source archive is currently distributed separately and has not yet been committed into this repository.
+
+After the extracted project is pushed to the `main` branch, its GitHub Actions workflow can run unit tests and assemble the debug APK.
 
 ## Important
 
