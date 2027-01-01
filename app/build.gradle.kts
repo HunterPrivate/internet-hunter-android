@@ -8,7 +8,7 @@ plugins {
 
 android {
     namespace = "org.internethunter.android"
-    compileSdk = 36
+    compileSdk = 37
 
     defaultConfig {
         applicationId = "org.internethunter.android"
