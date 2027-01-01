@@ -37,8 +37,8 @@ class ProjectContractTest(unittest.TestCase):
         workflow = (ROOT / ".github/workflows/android.yml").read_text(encoding="utf-8")
         self.assertIn('version "9.4.1"', root_build)
         self.assertIn('version "2.5.0"', root_build)
-        self.assertIn('compileSdk = 37', app_build)
-        self.assertIn('targetSdk = 37', app_build)
+        self.assertIn('compileSdk = 36', app_build)
+        self.assertIn('targetSdk = 36', app_build)
         self.assertIn('libbox-android:1.14.13', app_build)
         self.assertIn('gradle-version: "9.8.1"', workflow)
 
