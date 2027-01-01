@@ -3,7 +3,7 @@
 **Version:** 0.1.0 (engineering preview)  
 **Language/UI:** Kotlin + Jetpack Compose  
 **VPN engine:** sing-box `libbox-android` 1.14.13  
-**Target:** Android 17 / API 37; minimum Android 8.0 / API 26  
+**Target:** Android API 36; minimum Android 8.0 / API 26  
 **License:** GPL-3.0-or-later
 
 Internet Hunter is an Android VPN profile manager with an embedded sing-box engine, encrypted local profile storage, end-to-end HTTPS reachability checks, and cautious failover between user-imported profiles.
@@ -18,7 +18,7 @@ Internet Hunter is an Android VPN profile manager with an embedded sing-box engi
 - Store profile payloads encrypted with AES-GCM; encryption keys are held by Android Keystore.
 - Request Android's explicit VPN permission and run one foreground `VpnService` tunnel.
 - Test real HTTPS endpoints through the active tunnel before showing a verified-online state.
-- After three consecutive HTTPS failures, try alternate imported profiles in priority order, with a 20-second cooldown; restore the previous profile if every alternate fails.
+- After three consecutive HTTPS failures, rank backup profiles by recent, network-specific success, latency and cooldown; verify each path before promotion and restore the previous profile if every alternate fails. Health learning stores only profile IDs and aggregate metrics, never server addresses or credentials.
 - Open the official Tor Project download page for a separate emergency browser path.
 
 ## Not yet included / not yet certified
@@ -38,11 +38,11 @@ Internet Hunter is an Android VPN profile manager with an embedded sing-box engi
 4. After the run succeeds, download the `internet-hunter-android-debug` artifact and install `app-debug.apk` on an ARM64 Android device.
 5. The first connection requires importing a trusted profile, selecting it, and approving Android's VPN prompt.
 
-The workflow uses JDK 21, Android SDK platform 37, Gradle 9.8.1, and uploads a debug-only APK. It does not use or print signing secrets.
+The workflow uses JDK 21, Android SDK platform 36 and build-tools 36.0.0, Gradle 9.8.1, and uploads a debug-only APK. It does not use or print signing secrets.
 
 ## Build locally
 
-Requirements: JDK 21, Android SDK platform 37 and build-tools 37.0.0, Gradle 9.8.1, and network access to Google Maven, Maven Central, Gradle Plugin Portal, and JitPack.
+Requirements: JDK 21, Android SDK platform 36 and build-tools 36.0.0, Gradle 9.8.1, and network access to Google Maven, Maven Central, Gradle Plugin Portal, and JitPack.
 
 ```bash
 gradle --no-daemon testDebugUnitTest assembleDebug
@@ -71,7 +71,7 @@ app/build/outputs/apk/debug/app-debug.apk
 - The VPN service does not request root access, SSH agent access, or privileged bridge functionality.
 - Only HTTPS health checks are used; redirects are disabled to avoid treating a captive portal as successful connectivity.
 
-Read [Privacy](docs/PRIVACY.md), [Persian user guide](docs/USER-GUIDE-FA.md), and [release checklist](docs/RELEASE-CHECKLIST.md) before distribution.
+Read [Privacy](docs/PRIVACY.md), [Persian user guide](docs/USER-GUIDE-FA.md), [open-source resilience research](docs/OPEN-SOURCE-RESILIENCE.md), and [release checklist](docs/RELEASE-CHECKLIST.md) before distribution.
 
 ## Upstream notices
 

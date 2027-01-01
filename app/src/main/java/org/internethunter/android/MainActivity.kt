@@ -286,14 +286,31 @@ private fun InternetHunterScreen(onConnect: (String) -> Unit, onDisconnect: () -
                                     Icon(Icons.Default.Lock, contentDescription = null, tint = Mint, modifier = Modifier.size(18.dp))
                                     Text("  امنیت و مسیر اضطراری", color = TextMain, fontWeight = FontWeight.Bold)
                                 }
-                                Text("کلید رمزنگاری در Android Keystore نگهداری می‌شود. Tor به‌عنوان مسیر مرور اضطراری جداگانه اجرا می‌شود و هم‌زمان VPN دوم فعال نمی‌کند.", color = TextSoft, fontSize = 12.sp)
+                                Text("پروفایل‌ها با کلید Android Keystore رمزنگاری می‌شوند. برای Tor Browser یا Psiphon ابتدا اتصال Internet Hunter را قطع کن؛ اندروید در هر پروفایل کاربری فقط یک VPN تمام‌دستگاه را هم‌زمان فعال می‌کند.", color = TextSoft, fontSize = 12.sp)
                                 OutlinedButton(
-                                    onClick = { context.startActivity(Intent(Intent.ACTION_VIEW, android.net.Uri.parse("https://www.torproject.org/download/"))) },
+                                    onClick = { context.startActivity(Intent(Intent.ACTION_VIEW, android.net.Uri.parse("https://support.torproject.org/fa/tor-browser/circumvention/connecting-from-censored-regions/"))) },
                                     modifier = Modifier.fillMaxWidth(),
                                 ) {
                                     Icon(Icons.Default.Download, contentDescription = null)
-                                    Text("دریافت Tor از منبع رسمی")
+                                    Text("راهنمای پل‌های Tor برای ایران")
                                 }
+                                Text("در راهنمای Tor، WebTunnel، obfs4 و Snowflake را بررسی کن. اگر Telegram در دسترس نبود، راهنمای رسمی روش درخواست پل از طریق ایمیل را هم توضیح می‌دهد.", color = TextSoft, fontSize = 11.sp)
+                                OutlinedButton(
+                                    onClick = { context.startActivity(Intent(Intent.ACTION_VIEW, android.net.Uri.parse("https://psiphon.ca/download.html"))) },
+                                    modifier = Modifier.fillMaxWidth(),
+                                ) { Text("دریافت Psiphon رسمی") }
+                                Divider(color = Color(0xFF294236))
+                                Text("ارتباط اضطراری بدون اینترنت عمومی", color = TextMain, fontWeight = FontWeight.Bold)
+                                Text("Briar می‌تواند پیام‌ها را نزدیک‌برد از راه Bluetooth یا Wi-Fi همگام کند. این ابزار اینترنت عمومی ایجاد نمی‌کند.", color = TextSoft, fontSize = 11.sp)
+                                OutlinedButton(
+                                    onClick = { context.startActivity(Intent(Intent.ACTION_VIEW, android.net.Uri.parse("https://briarproject.org/"))) },
+                                    modifier = Modifier.fillMaxWidth(),
+                                ) { Text("Briar · پیام‌رسان اضطراری") }
+                                Text("Meshtastic به رادیوی LoRa سازگار نیاز دارد؛ نصب برنامه به‌تنهایی شبکه رادیویی نمی‌سازد.", color = TextSoft, fontSize = 11.sp)
+                                OutlinedButton(
+                                    onClick = { context.startActivity(Intent(Intent.ACTION_VIEW, android.net.Uri.parse("https://meshtastic.org/downloads/"))) },
+                                    modifier = Modifier.fillMaxWidth(),
+                                ) { Text("Meshtastic · شبکه مش رادیویی") }
                             }
                         }
                     }

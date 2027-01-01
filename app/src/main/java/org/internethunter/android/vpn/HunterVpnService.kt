@@ -53,6 +53,7 @@ import kotlinx.coroutines.withContext
 import org.internethunter.android.InternetHunterApplication
 import org.internethunter.android.MainActivity
 import org.internethunter.android.core.FailoverCoordinator
+import org.internethunter.android.core.AdaptiveRouteMemory
 import org.internethunter.android.health.ConnectivityProbe
 import java.net.Inet6Address
 import java.net.InetAddress
@@ -72,6 +73,13 @@ class HunterVpnService : VpnService(), PlatformInterface, CommandServerHandler {
     private var systemProxyEnabled = false
     private val store by lazy { (application as InternetHunterApplication).profileStore }
     private val preferences by lazy { getSharedPreferences(PREFS_RUNTIME, MODE_PRIVATE) }
+    private val adaptiveRouteMemory by lazy {
+        val memoryPrefs = getSharedPreferences("internet_hunter_route_memory", MODE_PRIVATE)
+        AdaptiveRouteMemory(
+            loadJson = { memoryPrefs.getString("route_health_v1", null) },
+            saveJson = { value -> memoryPrefs.edit().putString("route_health_v1", value).apply() },
+        )
+    }
 
     override fun onBind(intent: Intent): IBinder? {
         val binder = super.onBind(intent)
@@ -170,6 +178,8 @@ class HunterVpnService : VpnService(), PlatformInterface, CommandServerHandler {
                 }
             },
             candidates = { store.list() },
+            routeMemory = adaptiveRouteMemory,
+            networkKey = { NetworkSignature.current() },
             publish = { state ->
                 if (state.isConnected) activeProfile = state.activeProfileId
                 publish(state.isConnected, state.activeProfileId, state.message, state.latencyMs)
